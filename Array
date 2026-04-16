@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+int main(void){
+    int i, j;
+    const int ROW = 3;
+    const int COL = 4;
+
+    char arr[ROW][COL] = {
+        {'A', 'B', 'C', 'D'},
+        {'E', 'F', 'G', 'H'},
+        {'I', 'J', 'K', 'L'}
+    };
+
+    printf(">>> *(*(arr+i)+j) <<<\n"); // pointer method
+    for(i = 0; i < ROW; i++){
+        for(j = 0; j < COL; j++){
+            printf("%4c", *(*(arr + i) + j));
+        }
+        printf("\n");
+    }
+
+    printf("\n");
+
+    printf(">>> arr[i][j] <<<\n"); // normal method
+    for(i = 0; i < ROW; i++){
+        for(j = 0; j < COL; j++){
+            printf("%4c", arr[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
